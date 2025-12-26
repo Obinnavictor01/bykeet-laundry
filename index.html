@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bykeet Laundry</title>
+
+  <style>
+    :root {
+      --primary: #0a58ca;
+      --secondary: #084298;
+      --light: #f5f7fa;
+      --dark: #212529;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    nav {
+      background: white;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .hero {
+      height: 80vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url("https://images.unsplash.com/photo-1581578731548-c64695cc6952")
+      center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero button {
+      padding: 12px 30px;
+      background: var(--primary);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .hero button:hover {
+      background: var(--secondary);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--primary);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .contact {
+      background: #e9ecef;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .modal-content {
+      background: white;
+      max-width: 400px;
+      margin: 10% auto;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .modal-content input,
+    .modal-content textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .modal-content button {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .close {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Bykeet Laundry</h1>
+  <p>Clean • Fresh • Reliable</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <h2>Professional Laundry Services</h2>
+    <p>We take care of your clothes like our own</p>
+    <button onclick="openForm()">Book a Pickup</button>
+  </div>
+</section>
+
+<section id="about" class="fade-in">
+  <h2>About Us</h2>
+  <p style="text-align:center;">
+    Bykeet Laundry provides fast, reliable, and affordable laundry services.
+    Your clothes are handled with care and professionalism.
+  </p>
+</section>
+
+<section id="services" class="fade-in">
+  <h2>Our Services</h2>
+
+  <div class="services">
+    <div class="card">
+      <h3>Washing</h3>
+      <p>Deep and gentle washing for all fabrics.</p>
+    </div>
+    <div class="card">
+      <h3>Dry Cleaning</h3>
+      <p>Perfect care for delicate clothes.</p>
+    </div>
+    <div class="card">
+      <h3>Ironing</h3>
+      <p>Neat and professional finishing.</p>
+    </div>
+    <div class="card">
+      <h3>Pickup & Delivery</h3>
+      <p>Fast doorstep service.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact fade-in">
+  <h2>Contact Us</h2>
+  <p>📍 Nigeria</p>
+  <p>📞 +234 800 000 0000</p>
+  <p>📧 bykeetlaundry@gmail.com</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Bykeet Laundry. All Rights Reserved.</p>
+</footer>
+
+<!-- PICKUP FORM -->
+<div id="pickupModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeForm()">&times;</span>
+    <h2>Book a Laundry Pickup</h2>
+
+    <form id="pickupForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="tel" id="phone" placeholder="Phone Number" required />
+      <textarea id="address" placeholder="Pickup Address" required></textarea>
+      <button type="submit">Submit Request</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  function openForm() {
+    document.getElementById("pickupModal").style.display = "block";
+  }
+
+  function closeForm() {
+    document.getElementById("pickupModal").style.display = "none";
+  }
+
+  document.getElementById("pickupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const address = document.getElementById("address").value;
+
+    // 🔴 CHANGE THIS TO YOUR REAL WHATSAPP NUMBER
+    const whatsappNumber = "2347040938315";
+
+    const message =
+      `Hello Bykeet Laundry,%0A%0A` +
+      `Name: ${name}%0A` +
+      `Phone: ${phone}%0A` +
+      `Pickup Address: ${address}`;
+
+    window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
+
+    closeForm();
+  });
+
+  // Scroll animation
+  const faders = document.querySelectorAll(".fade-in");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  faders.forEach(fade => observer.observe(fade));
+</script>
+
+</body>
+</html>
